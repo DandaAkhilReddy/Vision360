@@ -1,0 +1,75 @@
+{
+  "name": "vision360",
+  "version": "1.0.0",
+  "description": "Revolutionary healthcare revenue recovery platform with real-time analytics and multi-EMR integration",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:frontend\" \"npm run dev:backend\"",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:backend": "cd backend && uvicorn app.main:app --reload --port 8000",
+    "build": "npm run build:frontend && npm run build:backend",
+    "build:frontend": "cd frontend && npm run build",
+    "build:backend": "cd backend && python -m build",
+    "test": "npm run test:frontend && npm run test:backend",
+    "test:frontend": "cd frontend && npm run test",
+    "test:backend": "cd backend && pytest",
+    "lint": "npm run lint:frontend && npm run lint:backend",
+    "lint:frontend": "cd frontend && npm run lint",
+    "lint:backend": "cd backend && flake8 app/",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "deploy": "npm run build && docker-compose -f docker-compose.prod.yml up -d",
+    "db:migrate": "cd database && python migrate.py up",
+    "db:seed": "cd database && python migrate.py up && python seed.py"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DandaAkhilReddy/Vision360.git"
+  },
+  "keywords": [
+    "healthcare",
+    "analytics",
+    "revenue-cycle",
+    "emr-integration",
+    "real-time",
+    "dashboard",
+    "hipaa",
+    "mobile-first"
+  ],
+  "author": {
+    "name": "Vision360 Team",
+    "email": "team@vision360.health",
+    "url": "https://github.com/DandaAkhilReddy"
+  },
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/DandaAkhilReddy/Vision360/issues"
+  },
+  "homepage": "https://github.com/DandaAkhilReddy/Vision360#readme",
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "husky": "^8.0.3",
+    "lint-staged": "^15.2.0"
+  },
+  "husky": {
+    "hooks": {
+      "pre-commit": "lint-staged"
+    }
+  },
+  "lint-staged": {
+    "frontend/**/*.{js,jsx,ts,tsx}": [
+      "cd frontend && npm run lint:fix",
+      "cd frontend && npm run format"
+    ],
+    "backend/**/*.py": [
+      "cd backend && flake8",
+      "cd backend && black ."
+    ]
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0",
+    "python": ">=3.11.0"
+  }
+}
